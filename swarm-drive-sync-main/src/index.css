@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neumorphic Fleet Dashboard Design System */
+
+@layer base {
+  :root {
+    /* Neumorphic base colors - monochromatic palette */
+    --background: 210 10% 88%;
+    --foreground: 210 10% 25%;
+    
+    /* Neumorphic surface tones */
+    --surface-primary: 210 10% 88%;
+    --surface-elevated: 210 10% 90%;
+    --surface-depressed: 210 10% 86%;
+    
+    /* Neumorphic shadows */
+    --shadow-light: 0 0% 95%;
+    --shadow-dark: 210 10% 75%;
+    
+    /* Fleet-specific colors */
+    --fleet-primary: 210 100% 50%;
+    --fleet-success: 120 60% 50%;
+    --fleet-warning: 45 100% 55%;
+    --fleet-danger: 0 85% 60%;
+    --fleet-info: 200 100% 55%;
+
+    --card: 210 10% 88%;
+    --card-foreground: 210 10% 25%;
+
+    --popover: 210 10% 88%;
+    --popover-foreground: 210 10% 25%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 10% 86%;
+    --secondary-foreground: 210 10% 25%;
+
+    --muted: 210 10% 82%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 210 10% 90%;
+    --accent-foreground: 210 10% 25%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 10% 80%;
+    --input: 210 10% 86%;
+    --ring: 210 100% 50%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Neumorphic utility classes */
+@layer utilities {
+  .neumorphic {
+    background: hsl(var(--surface-primary));
+    box-shadow: 
+      8px 8px 16px hsl(var(--shadow-dark)),
+      -8px -8px 16px hsl(var(--shadow-light));
+    border: none;
+  }
+  
+  .neumorphic-pressed {
+    background: hsl(var(--surface-depressed));
+    box-shadow: 
+      inset 4px 4px 8px hsl(var(--shadow-dark)),
+      inset -4px -4px 8px hsl(var(--shadow-light));
+    border: none;
+  }
+  
+  .neumorphic-elevated {
+    background: hsl(var(--surface-elevated));
+    box-shadow: 
+      12px 12px 24px hsl(var(--shadow-dark)),
+      -12px -12px 24px hsl(var(--shadow-light));
+    border: none;
+  }
+  
+  .neumorphic-soft {
+    background: hsl(var(--surface-primary));
+    box-shadow: 
+      4px 4px 8px hsl(var(--shadow-dark)),
+      -4px -4px 8px hsl(var(--shadow-light));
+    border: none;
+  }
+  
+  .fleet-status-active {
+    color: hsl(var(--fleet-success));
+  }
+  
+  .fleet-status-warning {
+    color: hsl(var(--fleet-warning));
+  }
+  
+  .fleet-status-danger {
+    color: hsl(var(--fleet-danger));
+  }
+  
+  .fleet-status-info {
+    color: hsl(var(--fleet-info));
+  }
+}
